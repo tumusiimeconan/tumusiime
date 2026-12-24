@@ -1,93 +1,155 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>News Archive | Tumu Siime</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <style>
-        body { background: #f4f7f6; font-family: 'Segoe UI', sans-serif; line-height: 1.6; }
-        .header-bar { background: #1e3a8a; padding: 60px 0; color: white; text-align: center; margin-bottom: 40px; }
-        .header-bar h1 { font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
-        .news-archive { max-width: 1000px; margin: 0 auto; padding: 20px; }
-        .archive-item {
-            background: white;
-            display: flex;
-            margin-bottom: 30px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-        }
-        .archive-item:hover { transform: scale(1.01); }
-        .archive-img { width: 350px; min-width: 350px; height: 240px; object-fit: cover; }
-        .archive-details { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
-        .publish-date {
-            color: #10b981;
-            font-size: 0.85em;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-        .archive-details h2 { margin-top: 0; color: #1e3a8a; font-size: 1.8em; font-weight: 700; }
-        .archive-details p { color: #666; font-size: 1.05em; margin-bottom: 20px; }
-        .btn-view { color: #10b981; font-weight: 800; text-decoration: none !important; text-transform: uppercase; font-size: 0.9em; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News &amp; Insights | Tumu Siime</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2957;
+      --navy-dark: #091a38;
+      --emerald: #059669;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --max: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-        @media (max-width: 768px) {
-            .archive-item { flex-direction: column; }
-            .archive-img { width: 100%; min-width: 100%; height: 220px; }
-        }
-    </style>
+    .navbar { background: #fff; border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .back-link { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+    .back-link:hover { color: var(--emerald); }
+
+    .page-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #fff;
+      padding: clamp(44px, 6vw, 72px) 0;
+    }
+    .page-header h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .page-header p { color: rgba(255,255,255,0.8); max-width: 600px; font-size: 1rem; }
+
+    .archive-section { padding: clamp(40px, 5vw, 64px) 0; }
+    .archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(15,41,87,0.08); }
+    .card img { width: 100%; height: 210px; object-fit: cover; }
+    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .publish-date { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--emerald); margin-bottom: 8px; }
+    .card-body h2 { font-size: 1.12rem; font-weight: 700; color: var(--navy); line-height: 1.38; margin-bottom: 10px; }
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .read-link { margin-top: auto; font-size: 0.88rem; font-weight: 700; color: var(--emerald); }
+
+    footer { background: var(--navy-dark); color: rgba(255,255,255,0.72); padding: 24px 0; text-align: center; font-size: 0.88rem; }
+
+    @media (max-width: 960px) { .archive-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .archive-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-    <div class="header-bar">
-        <h1>Latest Updates</h1>
-        <a href="index.html" style="color: #10b981; text-decoration: none; font-weight: bold;">← Back to Home</a>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/avatar.jpg" alt="Tumu Siime" />
+        <span>Tumu Siime</span>
+      </a>
+      <a href="index.html" class="back-link">&larr; Back to Home</a>
     </div>
-    <div class="news-archive" id="fullArchive">
-        <p style="text-align: center;">Loading stories...</p>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>News &amp; Insights</h1>
+      <p>Episodes, commentary, and updates from Tumu Siime and TsolHub International.</p>
     </div>
+  </section>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-        import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+  <main class="archive-section">
+    <div class="container">
+      <div class="archive-grid" id="fullArchive">
+        <p style="color: var(--muted);">Loading stories...</p>
+      </div>
+    </div>
+  </main>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAcA7nenT5Owf9PRK_wyXhO_Lf-kJzR6PE",
-            authDomain: "realtumusiime.firebaseapp.com",
-            projectId: "realtumusiime",
-            storageBucket: "realtumusiime.firebasestorage.app",
-            messagingSenderId: "20793631740",
-            appId: "1:20793631740:web:817fa9864ca9e8bae50879"
-        };
+  <footer>
+    <div class="container">&copy; 2026 Tumu Siime. All rights reserved.</div>
+  </footer>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const archive = document.getElementById('fullArchive');
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
-        const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+    const firebaseConfig = {
+      apiKey: "AIzaSyAcA7nenT5Owf9PRK_wyXhO_Lf-kJzR6PE",
+      authDomain: "realtumusiime.firebaseapp.com",
+      projectId: "realtumusiime",
+      storageBucket: "realtumusiime.firebasestorage.app",
+      messagingSenderId: "20793631740",
+      appId: "1:20793631740:web:817fa9864ca9e8bae50879"
+    };
 
-        onSnapshot(q, (snapshot) => {
-            archive.innerHTML = "";
-            snapshot.forEach((doc) => {
-                const data = doc.data();
-                const thumbUrl = data.imageUrl || 'https://via.placeholder.com/400x250';
-                let displayDate = data.createdAt?.toDate ? 
-                    data.createdAt.toDate().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric'}) : "Recently Published";
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const archive = document.getElementById('fullArchive');
 
-                archive.innerHTML += `
-                    <div class="archive-item">
-                        <img src="${thumbUrl}" class="archive-img">
-                        <div class="archive-details">
-                            <span class="publish-date">Published on ${displayDate}</span>
-                            <h2>${data.Title}</h2>
-                            <p>${data.body.substring(0, 180)}...</p>
-                            <a href="news-template.html?id=${doc.id}" class="btn-view">Read Full Story →</a>
-                        </div>
-                    </div>
-                `;
-            });
-        });
-    </script>
+    const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+
+    onSnapshot(q, (snapshot) => {
+      archive.innerHTML = "";
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        const thumbUrl = data.imageUrl || 'https://via.placeholder.com/600x360?text=No+Image';
+        const displayDate = data.createdAt?.toDate
+          ? data.createdAt.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+          : "Recently Published";
+
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = data.body || "";
+        const plainText = (tempDiv.textContent || tempDiv.innerText || "").trim();
+        const snippet = plainText.length > 160 ? plainText.substring(0, 160) + "..." : plainText;
+
+        archive.innerHTML += `
+          <article class="card">
+            <img src="${thumbUrl}" alt="${data.Title || 'Article'}" />
+            <div class="card-body">
+              <span class="publish-date">${displayDate}</span>
+              <h2>${data.Title || 'Untitled'}</h2>
+              <p>${snippet}</p>
+              <a href="news-detail.html?id=${doc.id}" class="read-link">Read Full Story &rarr;</a>
+            </div>
+          </article>
+        `;
+      });
+    });
+  </script>
 </body>
 </html>

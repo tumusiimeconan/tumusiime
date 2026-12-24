@@ -1,529 +1,718 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>TUMU SIIME | Media Executive & Creative</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/x-icon" href="images/favicon.ico">
-		
-		<meta name="description" content="Official portfolio of Tumu Siime. Founder of TsolHub International, Media Executive, and Consultant.">
-		<meta property="og:type" content="website">
-		<meta property="og:url" content="https://tumusiime.com/">
-		<meta property="og:title" content="Tumu Siime | Media Executive & Creative">
-		<meta property="og:description" content="Media Executive, Creative, and Consultant based in Kampala, Uganda.">
-		<meta property="og:image" content="https://tumusiime.com/images/Tumu_Siime_OG.jpg">
-		<meta name="twitter:card" content="summary_large_image">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tumu Siime | Media Executive, Creative & Consultant</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
 
-		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-		
-		<script src="js/jquery.min.js"></script>
-		<script src="js/jquery.poptrox.min.js"></script>
-		<script src="js/skel.min.js"></script>
-		<script src="js/init.js"></script>
-		<noscript>
-			<link rel="stylesheet" href="css/skel.css" />
-			<link rel="stylesheet" href="css/style.css" />
-			<link rel="stylesheet" href="css/style-xlarge.css" />
-		</noscript>
+  <meta name="description" content="Official portfolio of Tumu Siime. Founder of TsolHub International, Media Executive, and Consultant." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tumusiime.com/" />
+  <meta property="og:title" content="Tumu Siime | Media Executive & Creative" />
+  <meta property="og:description" content="Media Executive, Creative, and Consultant based in Kampala, Uganda." />
+  <meta property="og:image" content="https://tumusiime.com/images/Tumu_Siime_OG.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-		<style>
-			/* SIDEBAR MENU ADJUSTMENTS */
-			#header .inner {
-				padding-top: 52vh !important; 
-				padding-bottom: 2vh !important;
-				display: flex;
-				flex-direction: column;
-				justify-content: flex-start;
-				height: 100%;
-			}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
 
-			#header h1 {
-				font-size: 1.25em;
-				line-height: 1.3;
-				color: rgba(255, 255, 255, 0.6);
-				margin-bottom: 1em; 
-			}
+  <style>
+    :root {
+      --navy: #0f2957;
+      --navy-dark: #091a38;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 10px;
+      --shadow: 0 4px 20px rgba(15, 41, 87, 0.06);
+      --max: 1180px;
+    }
 
-			#header h1 strong {
-				color: #fff;
-				font-weight: 800;
-				display: block;
-			}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
 
-			.header-desc {
-				display: block;
-				font-size: 0.8em;
-				margin-top: 3px;
-				font-weight: 400;
-			}
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-			#nav ul {
-				list-style: none;
-				padding: 0;
-				margin: 0;
-			}
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--navy);
+      color: #fff !important;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--navy-dark); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1.2rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
 
-			#nav ul li {
-				margin: 0.15em 0; 
-			}
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-accent { background: var(--emerald); color: #fff; }
+    .btn-accent:hover { background: var(--emerald-hover); }
+    .btn-outline { background: transparent; border-color: var(--navy); color: var(--navy); }
+    .btn-outline:hover { background: var(--navy); color: #fff; }
 
-			#nav ul li a {
-				color: rgba(255, 255, 255, 0.5);
-				text-decoration: none;
-				border-bottom: none !important;
-				font-size: 0.85em; 
-				transition: color 0.2s ease;
-				display: block;
-				padding: 2px 0;
-			}
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #fff;
+      padding: clamp(56px, 8vw, 96px) 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-photo {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero-photo img {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 4px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
 
-			#nav ul li a:hover {
-				color: #fff;
-			}
+    /* SECTIONS */
+    section { padding: clamp(56px, 7vw, 84px) 0; }
+    section.subtle { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .section-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .section-sub { color: var(--muted); font-size: 0.98rem; margin-top: 8px; max-width: 640px; }
 
-			/* NEWS SECTION STYLING */
-			#news {
-				background: #fdfdfd;
-				padding: 4em 0;
-			}
-			#news h2 {
-				border-bottom: 3px solid #1e3a8a;
-				display: inline-block;
-				margin-bottom: 1.5em;
-				padding-bottom: 0.2em;
-				color: #1e3a8a;
-				font-weight: 800;
-				text-transform: uppercase;
-				letter-spacing: 1px;
-			}
-			.news-grid {
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-				gap: 30px;
-				margin-bottom: 3em;
-			}
-			.news-card {
-				background: #fff;
-				border-radius: 8px;
-				overflow: hidden;
-				transition: transform 0.3s ease, box-shadow 0.3s ease;
-				border: 1px solid #eee;
-				display: flex;
-				flex-direction: column;
-				height: 100%;
-			}
-			.news-card:hover {
-				transform: translateY(-5px);
-				box-shadow: 0 12px 25px rgba(0,0,0,0.1);
-			}
-			.news-card img {
-				width: 100%;
-				height: 220px;
-				object-fit: cover;
-				display: block;
-			}
-			.card-content {
-				padding: 1.8em;
-				display: flex;
-				flex-direction: column;
-				flex-grow: 1;
-			}
-			.timestamp {
-				color: #10b981;
-				font-size: 0.75em;
-				font-weight: bold;
-				text-transform: uppercase;
-				margin-bottom: 8px;
-				display: block;
-			}
-			.card-content h3 {
-				color: #1e3a8a;
-				font-size: 1.25em;
-				margin-bottom: 0.8em;
-				line-height: 1.4;
-				font-weight: 700;
-				border-bottom: none !important;
-			}
-			.snippet {
-				color: #555;
-				font-size: 0.95em;
-				line-height: 1.6;
-				margin-bottom: 2em;
-				display: -webkit-box;
-				-webkit-line-clamp: 3;
-				-webkit-box-orient: vertical;
-				overflow: hidden;
-			}
-			.read-more-btn {
-				margin-top: auto;
-				display: inline-block;
-				background: #10b981;
-				color: #fff !important;
-				padding: 10px 24px;
-				border-radius: 4px;
-				text-decoration: none !important;
-				font-size: 0.85em;
-				font-weight: bold;
-				text-align: center;
-				transition: background 0.3s ease;
-			}
-			.read-more-btn:hover {
-				background: #059669;
-			}
-			.see-all-container {
-				text-align: center;
-				margin-top: 1em;
-			}
-			.button.see-all {
-				background-color: transparent !important;
-				box-shadow: inset 0 0 0 2px #1e3a8a !important;
-				color: #1e3a8a !important;
-				border: none;
-			}
+    /* GRIDS */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 
-            /* Custom Styling for the Right-aligned Socials */
-            .contact-socials {
-                margin-top: 2em;
-                padding-left: 0;
-                list-style: none;
-            }
-            .contact-socials li {
-                display: inline-block;
-                margin-right: 15px;
-            }
-            .contact-socials li a {
-                font-size: 1.5em;
-                color: #49bf9d; 
-                transition: color 0.3s ease;
-                border-bottom: none !important;
-            }
-            .contact-socials li a:hover {
-                color: #1e3a8a;
-            }
-            
-            /* TikTok SVG Support for FontAwesome 4.7 */
-            .icon-tiktok::before {
-                content: "";
-                display: inline-block;
-                width: 1em;
-                height: 1em;
-                vertical-align: -0.125em;
-                background-color: currentColor;
-                -webkit-mask: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M448 209.91a210.06 210.06 0 01-122.77-39.25V349.38A162.55 162.55 0 11185 188.31V278.2a74.62 74.62 0 1052.23 71.18V0l88 0a121.18 121.18 0 001.86 22.17h.03a122.18 122.18 0 00108.11 105.1V209.91z'/%3E%3C/svg%3E") no-repeat 50% 50%;
-                mask: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M448 209.91a210.06 210.06 0 01-122.77-39.25V349.38A162.55 162.55 0 11185 188.31V278.2a74.62 74.62 0 1052.23 71.18V0l88 0a121.18 121.18 0 001.86 22.17h.03a122.18 122.18 0 00108.11 105.1V209.91z'/%3E%3C/svg%3E") no-repeat 50% 50%;
-                -webkit-mask-size: cover;
-                mask-size: cover;
-            }
+    /* CARDS */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card-img { width: 100%; height: 210px; object-fit: cover; }
+    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .meta-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--emerald);
+      margin-bottom: 8px;
+    }
+    .card-body h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-link {
+      margin-top: auto;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .card-link:hover { color: var(--emerald-hover); }
 
-			@media (max-width: 980px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
-			@media (max-width: 736px) { .news-grid { grid-template-columns: 1fr; } }
-		</style>
-	</head>
-	<body id="top">
+    /* INTERNSHIP SPLIT */
+    .internship-box {
+      margin-top: 40px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: var(--shadow);
+    }
+    .internship-box img.cover { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+    .internship-content { padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .cert-row { display: flex; align-items: center; gap: 12px; margin: 14px 0; font-size: 0.9rem; font-weight: 600; color: var(--emerald); }
+    .cert-row img { width: 36px; height: auto; }
+    .price-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .price-val { font-size: 2rem; font-weight: 800; color: var(--navy); line-height: 1; }
+    .price-meta { font-size: 0.8rem; color: var(--muted); }
 
-		<header id="header">
-			<div class="inner">
-				<a href="#" class="image avatar"><img src="images/avatar.jpg" alt="" /></a>
-				<h1>
-					<strong>Tumu Siime</strong>
-					<span class="header-desc">Media Executive, Creative, and Consultant</span>
-				</h1>
-				<nav id="nav">
-					<ul>
-						<li><a href="#one">About</a></li>
-						<li><a href="#news">News</a></li>
-						<li><a href="#quiz">The Quiz</a></li>
-						<li><a href="#projects">Projects</a></li>
-						<li><a href="#tsolhub">TsolHub</a></li>
-						<li><a href="#consultancy">Consultancy</a></li>
-						<li><a href="#gallery">Gallery</a></li>
-						<li><a href="#video-grid">Videos</a></li>
-						<li><a href="#three">Contact</a></li>
-					</ul>
-				</nav>
-			</div>
-		</header>
+    /* CONSULTANCY */
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+    .service-card h4 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .service-card p { font-size: 0.92rem; color: var(--muted); }
 
-		<div id="main">
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 40px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+    .form-control:focus { outline: none; border-color: var(--navy); }
+    textarea.form-control { min-height: 130px; resize: vertical; margin-bottom: 16px; }
+    .contact-info-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .contact-info-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.94rem; color: var(--muted); }
+    .contact-item i { color: var(--emerald); width: 18px; text-align: center; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; list-style: none; }
+    .social-row a {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      transition: all 0.2s;
+    }
+    .social-row a:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-			<section id="one">
-				<header class="major">
-					<h2 style="font-size: 6em; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-bottom: 20px; color: #1e3a8a;">ABOUT ME</h2>
-				</header>
-				<p><strong>Media Executive | Educator | Creative | I.T</strong></p>
-				<p>I am a Kampala-based media and I.T professional and founder of <strong>TsolHub International</strong>, where I lead high-impact production, branding, advertising and I.T solutions team. I actively mentor emerging talent through the industry-standard <strong>TsolHub Internship Program.</strong> I'm also a Teaching Assistant at Limkokwing University of Creative Technolog, providing hands-on guidance to help the next generation of creators thrive in the modern media landscape.</p>
-			</section>
+    .icon-tiktok::before {
+      content: "";
+      display: inline-block;
+      width: 0.95em;
+      height: 0.95em;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M448 209.91a210.06 210.06 0 01-122.77-39.25V349.38A162.55 162.55 0 11185 188.31V278.2a74.62 74.62 0 1052.23 71.18V0l88 0a121.18 121.18 0 001.86 22.17h.03a122.18 122.18 0 00108.11 105.1V209.91z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+      mask: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M448 209.91a210.06 210.06 0 01-122.77-39.25V349.38A162.55 162.55 0 11185 188.31V278.2a74.62 74.62 0 1052.23 71.18V0l88 0a121.18 121.18 0 001.86 22.17h.03a122.18 122.18 0 00108.11 105.1V209.91z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+      -webkit-mask-size: cover;
+      mask-size: cover;
+    }
 
-			<section id="news">
-				<div class="container">
-					<h2>Latest News</h2>
-					<div id="newsFeed" class="news-grid">
-						<p>Loading news...</p>
-					</div>
-					<div class="see-all-container">
-						<a href="news.html" class="button see-all">See All News</a>
-					</div>
-				</div>
-			</section>
+    /* FOOTER */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.72);
+      padding: 28px 0;
+      font-size: 0.88rem;
+      text-align: center;
+    }
 
-			<section id="quiz">
-				<h2>Fifth Official Football Quiz</h2>
-				<div class="row">
-					<article class="4u 12u$(xsmall) work-item">
-						<span class="image fit thumb"><img src="https://i.postimg.cc/XqQKbSyT/Fifth_Official_Football_Quiz_Tournament_Prize.png" alt="Quiz Prize" /></span>
-					</article>
-					<article class="4u 12u$(xsmall) work-item">
-						<span class="image fit thumb"><img src="https://i.postimg.cc/XqQKbSC4/Tumu_Siime_Host_of_The_Fifth_Official_Football_Quiz.png" alt="Host" /></span>
-					</article>
-					<article class="4u$ 12u$(xsmall) work-item">
-						<span class="image fit thumb"><img src="https://i.postimg.cc/1XJ0QhNk/Taremwa_Constantine_Panelist.png" alt="Panelist" /></span>
-					</article>
-				</div>
-				<ul class="actions">
-					<li><a href="fifth-official-football-quiz-tournament.html" class="button special">Follow the quiz here</a></li>
-				</ul>
-			</section>
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-grid, .internship-box, .contact-grid { grid-template-columns: 1fr; }
+      .hero-photo { justify-content: flex-start; }
+      .hero-photo img { max-width: 200px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+      .grid-3, .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .internship-content { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
 
-			<section id="projects">
-				<h2>Featured Projects</h2>
-				<div class="row">
-					<article class="6u 12u$(xsmall) work-item">
-						<a href="images/fulls/01.jpg" class="image fit thumb"><img src="images/thumbs/01.jpg" alt="" /></a>
-						<h3>The Right People To Meet Podcast</h3>
-					</article>
-					<article class="6u$ 12u$(xsmall) work-item">
-						<a href="images/fulls/02.jpg" class="image fit thumb"><img src="images/thumbs/03.jpg" alt="" /></a>
-						<h3>The Fifth Official UG Podcast</h3>
-					</article>
-				</div>
-				<ul class="actions">
-					<li><a href="https://www.youtube.com/channel/UCnIYhl16aiXEcdIz-tqTr5Q" target="_blank" class="button">Watch Now!</a></li>
-				</ul>
-			</section>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/avatar.jpg" alt="Tumu Siime" />
+        <span>Tumu Siime</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu"><i class="fa fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#tsolhub">TsolHub</a></li>
+        <li><a href="#consultancy">Consultancy</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+      </ul>
+    </div>
+  </header>
 
-			<section id="tsolhub">
-				<h2>TsolHub International</h2>
-				<p>Production, branding, and advertising company founded by Tumu Siime.</p>
-				<div class="row">
-					<article class="4u 12u$(xsmall) work-item">
-						<a href="images/fulls/tsol01.jpg" class="image fit thumb"><img src="images/thumbs/07.jpg" alt="TsolHub Production" /></a>
-						<p style="text-align: center;">Media Production</p>
-					</article>
-					<article class="4u 12u$(xsmall) work-item">
-						<a href="images/fulls/tsol02.jpg" class="image fit thumb"><img src="images/thumbs/05.jpg" alt="Branding" /></a>
-						<p style="text-align: center;">Branding & Identity</p>
-					</article>
-					<article class="4u$ 12u$(xsmall) work-item">
-						<a href="images/fulls/tsol03.jpg" class="image fit thumb"><img src="images/thumbs/08.jpg" alt="Advertising" /></a>
-						<p style="text-align: center;">Advertising</p>
-					</article>
-				</div>
-				
-				<ul class="actions" style="margin-bottom: 3em;">
-					<li><a href="https://tsolhubint.com" target="_blank" class="button">Visit TsolHub</a></li>
-				</ul>
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Media Executive &bull; Educator &bull; Creative &bull; I.T</span>
+        <h1>Building high-impact media, brands &amp; emerging talent.</h1>
+        <p>I am a Kampala-based media and I.T professional and founder of <strong>TsolHub International</strong>, where I lead production, branding, advertising, and I.T solutions. I mentor rising talent through the <strong>TsolHub Internship Program</strong> and serve as a Teaching Assistant at Limkokwing University of Creative Technology.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-accent">Work With Me</a>
+          <a href="news.html" class="btn" style="background: rgba(255,255,255,0.12); color:#fff;">Read Latest Insights</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="images/avatar.jpg" alt="Tumu Siime portrait" />
+      </div>
+    </div>
+  </section>
 
-				<div class="row" style="display: flex; align-items: stretch; flex-wrap: wrap;">
-					<div class="6u 12u$(small)" style="display: flex;">
-						<span class="image fit" style="margin: 0; display: flex;">
-							<img src="https://i.postimg.cc/5N5tQHxM/Tsol-Hub-Filming-Internship-Home-Page.jpg" alt="TsolHub Internship Program" style="object-fit: cover; width: 100%; border-radius: 8px;" />
-						</span>
-					</div>
-					<div class="6u$ 12u$(small)" style="display: flex; flex-direction: column; justify-content: space-between; padding-left: 30px;">
-						<div>
-							<h2 style="color: #1e3a8a; margin-top: 0; font-size: 1.8em; font-weight: 900;"><strong>INTERNSHIP AT TSOL HUB</strong></h2>
-							<p style="margin-bottom: 1em;">Are you a university student looking to bridge the gap between theory and the gig economy? Join <strong>TsolHub International</strong> for hands-on experience.</p>
-							
-							<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1em;">
-								<img src="https://i.postimg.cc/wB6bVr83/Tsol-Hub-Internship-Certificate.png" alt="Certificate" style="width: 40px; height: auto;">
-								<p style="font-weight: 600; color: #10b981; margin: 0;">Includes Official Certificate of Proficiency</p>
-							</div>
-							
-							<p style="font-size: 0.9em; line-height: 1.4;">Master your craft in Film, Graphic Design, Animation, Videography, and Creative Management.</p>
-						</div>
+  <!-- LATEST NEWS -->
+  <section id="news">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">Updates &amp; Insights</span>
+          <h2 class="section-title">Latest News</h2>
+        </div>
+        <a href="news.html" class="btn btn-outline">See All News</a>
+      </div>
+      <div id="newsFeed" class="grid-3">
+        <p style="color: var(--muted);">Loading news...</p>
+      </div>
+    </div>
+  </section>
 
-						<div style="background: #ffffff; border: 2px solid #1e3a8a; padding: 20px; border-radius: 8px; text-align: center; margin-top: 15px;">
-							<div style="margin-bottom: 15px;">
-								<span style="display: block; font-size: 0.8em; text-transform: uppercase; color: #666; letter-spacing: 1px;">Sign Up Fee</span>
-								<span style="font-size: 3.5em; color: #1e3a8a; font-weight: 900; line-height: 1;">$80</span>
-								<span style="display: block; font-size: 0.9em; color: #10b981; font-weight: bold;">Full 3-Month Duration</span>
-							</div>
-							<ul class="actions" style="margin: 0; display: inline-block;">
-								<li><a href="internship-at-tsolhub.html" class="button special" style="width: 100%; min-width: 200px; background-color: #1e3a8a !important;">APPLY NOW</a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</section>
-			
-			<section id="consultancy">
-				<h2>Consultancy & Advisory</h2>
-				<p>Strategic advisory at the intersection of creativity and commerce.</p>
-				<div class="row">
-					<div class="4u 12u$(xsmall)">
-						<i class="fa fa-film fa-2x" style="color: #49bf9d; margin-bottom: 0.5em;"></i>
-						<h4>Media & Film</h4>
-						<p style="font-size: 0.9em;">Production, scripting, and cinematic execution.</p>
-					</div>
-					<div class="4u 12u$(xsmall)">
-						<i class="fa fa-lightbulb-o fa-2x" style="color: #49bf9d; margin-bottom: 0.5em;"></i>
-						<h4>Entrepreneurship</h4>
-						<p style="font-size: 0.9em;">Building sustainable models for creatives.</p>
-					</div>
-					<div class="4u$ 12u$(xsmall)">
-						<i class="fa fa-users fa-2x" style="color: #49bf9d; margin-bottom: 0.5em;"></i>
-						<h4>Talent Management</h4>
-						<p style="font-size: 0.9em;">Scaling personal brands and creators.</p>
-					</div>
-				</div>
-				<ul class="actions" style="margin-top: 2em;">
-					<li><a href="#three" class="button">Inquire for Consultancy</a></li>
-				</ul>
-			</section>
+  <!-- FIFTH OFFICIAL QUIZ -->
+  <section class="subtle" id="quiz">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">Live Initiative</span>
+          <h2 class="section-title">Fifth Official Football Quiz</h2>
+        </div>
+        <a href="fifth-official-football-quiz-tournament.html" class="btn btn-primary">Follow the Quiz</a>
+      </div>
+      <div class="grid-3">
+        <div class="card"><img src="https://i.postimg.cc/XqQKbSyT/Fifth_Official_Football_Quiz_Tournament_Prize.png" alt="Quiz Prize" class="card-img" style="height:240px;" /></div>
+        <div class="card"><img src="https://i.postimg.cc/XqQKbSC4/Tumu_Siime_Host_of_The_Fifth_Official_Football_Quiz.png" alt="Tumu Siime Host" class="card-img" style="height:240px;" /></div>
+        <div class="card"><img src="https://i.postimg.cc/1XJ0QhNk/Taremwa_Constantine_Panelist.png" alt="Taremwa Constantine Panelist" class="card-img" style="height:240px;" /></div>
+      </div>
+    </div>
+  </section>
 
-			<section id="gallery">
-				<h2>Gallery</h2>
-				<div class="row" id="gallery-container">
-					<article class="4u 12u$(xsmall) work-item">
-						<a href="images/TumuSiimeEkkula.jpeg" class="image fit thumb">
-							<img src="images/TumuSiimeEkkula.jpeg" alt="Ekkula Awards" />
-						</a>
-					</article>
-					<article class="4u 12u$(xsmall) work-item">
-						<a href="images/Tumu_Siime_Comedy.jpg" class="image fit thumb">
-							<img src="images/Tumu_Siime_Comedy.jpg" alt="Comedy" />
-						</a>
-					</article>
-					<article class="4u$ 12u$(xsmall) work-item">
-						<a href="images/TumuSiime_At_MTN_tree_Planting_Serere_Arua_Masaka_Kibaale.jpg" class="image fit thumb">
-							<img src="images/TumuSiime_At_MTN_tree_Planting_Serere_Arua_Masaka_Kibaale.jpg" alt="MTN Tree Planting" />
-						</a>
-					</article>
-				</div>
-				<ul class="actions">
-					<li><a href="https://www.instagram.com/real_tumusiime/" target="_blank" class="button">More on Instagram</a></li>
-				</ul>
-			</section>
+  <!-- FEATURED PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">Podcasts &amp; Media</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <a href="https://www.youtube.com/channel/UCnIYhl16aiXEcdIz-tqTr5Q" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Watch on YouTube</a>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <img src="images/thumbs/01.jpg" alt="The Right People To Meet Podcast" class="card-img" style="height:260px;" />
+          <div class="card-body">
+            <span class="meta-date">Podcast Series</span>
+            <h3>The Right People To Meet Podcast</h3>
+            <p>Honest, substantive conversations with leaders, founders, and mentors shaping careers and business.</p>
+            <a href="TheRightPeopleToMeetPodcast.html" class="card-link">Explore Spotlight &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <img src="images/thumbs/03.jpg" alt="The Fifth Official UG Podcast" class="card-img" style="height:260px;" />
+          <div class="card-body">
+            <span class="meta-date">Sports &amp; Culture</span>
+            <h3>The Fifth Official UG Podcast</h3>
+            <p>Sharp football commentary, match analysis, and culture-driven conversations.</p>
+            <a href="https://www.youtube.com/channel/UCnIYhl16aiXEcdIz-tqTr5Q" target="_blank" rel="noopener noreferrer" class="card-link">Watch Episodes &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-			<section id="video-grid">
-				<h2>Videos</h2>
-				<div class="row">
-					<article class="4u 12u$(xsmall) video-item">
-						<a href="https://www.youtube.com/watch?v=lmBDNadroew" target="_blank" class="image fit thumb">
-							<img src="https://img.youtube.com/vi/lmBDNadroew/hqdefault.jpg" alt="Video" />
-						</a>
-						<p style="text-align: center;">Watch Video</p>
-					</article>
-					<article class="4u 12u$(xsmall) video-item">
-						<a href="https://www.youtube.com/watch?v=ctnUpAnTi3w" target="_blank" class="image fit thumb">
-							<img src="https://img.youtube.com/vi/ctnUpAnTi3w/hqdefault.jpg" alt="Video" />
-						</a>
-						<p style="text-align: center;">Watch Video</p>
-					</article>
-					<article class="4u$ 12u$(xsmall) video-item">
-						<a href="https://www.youtube.com/watch?v=LBZUOD5QemY" target="_blank" class="image fit thumb">
-							<img src="https://img.youtube.com/vi/LBZUOD5QemY/hqdefault.jpg" alt="Video" />
-						</a>
-						<p style="text-align: center;">Watch Video</p>
-					</article>
-				</div>
-			</section>
+  <!-- TSOLHUB -->
+  <section class="subtle" id="tsolhub">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">Company</span>
+          <h2 class="section-title">TsolHub International</h2>
+          <p class="section-sub">Production, branding, and advertising company founded by Tumu Siime.</p>
+        </div>
+        <a href="https://tsolhubint.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit TsolHub</a>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <img src="images/thumbs/07.jpg" alt="Media Production" class="card-img" />
+          <div class="card-body"><h3>Media Production</h3></div>
+        </div>
+        <div class="card">
+          <img src="images/thumbs/05.jpg" alt="Branding & Identity" class="card-img" />
+          <div class="card-body"><h3>Branding &amp; Identity</h3></div>
+        </div>
+        <div class="card">
+          <img src="images/thumbs/08.jpg" alt="Advertising" class="card-img" />
+          <div class="card-body"><h3>Advertising</h3></div>
+        </div>
+      </div>
 
-			<section id="three">
-				<h2>Get In Touch</h2>
-				<div class="row">
-					<div class="8u 12u$(small)">
-						<form action="https://formspree.io/f/xjgeppyl" method="POST">
-							<div class="row uniform 50%">
-								<div class="6u 12u$(xsmall)">
-									<input type="text" name="name" id="name" placeholder="Name" required style="background: #f7f7f7; border: solid 2px #efefef; color: #a2a2a2;" />
-								</div>
-								<div class="6u$ 12u$(xsmall)">
-									<input type="email" name="email" id="email" placeholder="Email" required style="background: #f7f7f7; border: solid 2px #efefef; color: #a2a2a2;" />
-								</div>
-								<div class="12u$">
-									<textarea name="message" id="message" placeholder="Message" rows="4" required style="background: #f7f7f7; border: solid 2px #efefef; color: #a2a2a2;"></textarea>
-								</div>
-							</div>
-							<ul class="actions" style="margin-top: 1.5em;">
-								<li><input type="submit" value="Send Message" class="special" /></li>
-							</ul>
-							<input type="hidden" name="_subject" value="New Website Inquiry - Tumu Siime" />
-						</form>
-					</div>
-					<div class="4u$ 12u$(small)">
-						<ul class="labeled-icons">
-							<li>
-								<h3 class="icon fa-home"><span class="label">Address</span></h3>
-								Kampala, Uganda
-							</li>
-							<li>
-								<h3 class="icon fa-envelope-o"><span class="label">Email</span></h3>
-								<a href="mailto:your-email@example.com">Contact via Email</a>
-							</li>
-						</ul>
-                        
-                        <ul class="contact-socials">
-                            <li><a href="https://x.com/realTumusiime" class="fa fa-twitter" target="_blank" title="X (Twitter)"></a></li>
-                            <li><a href="https://www.facebook.com/realTumusiime" class="fa fa-facebook" target="_blank" title="Facebook"></a></li>
-                            <li><a href="https://www.instagram.com/real_tumusiime/" class="fa fa-instagram" target="_blank" title="Instagram"></a></li>
-                            <li><a href="https://www.linkedin.com/in/tumusiime-conan-4947ba84/" class="fa fa-linkedin" target="_blank" title="LinkedIn"></a></li>
-                            <li><a href="https://www.tiktok.com/@realtumusiime" class="icon-tiktok" target="_blank" title="TikTok"></a></li>
-                            <li><a href="https://www.youtube.com/@realTumusiime" class="fa fa-youtube-play" target="_blank" title="YouTube"></a></li>
-                        </ul>
-					</div>
-				</div>
-			</section>
-		</div>
+      <div class="internship-box">
+        <img src="https://i.postimg.cc/5N5tQHxM/Tsol-Hub-Filming-Internship-Home-Page.jpg" alt="TsolHub Internship Program" class="cover" />
+        <div class="internship-content">
+          <div>
+            <span class="section-label">Training Program</span>
+            <h3 class="section-title" style="font-size:1.6rem;">Internship at TsolHub</h3>
+            <p style="color:var(--muted); margin-top:10px; font-size:0.95rem;">Are you a university student looking to bridge the gap between theory and the gig economy? Master your craft in Film, Graphic Design, Animation, Videography, and Creative Management.</p>
+            <div class="cert-row">
+              <img src="https://i.postimg.cc/wB6bVr83/Tsol-Hub-Internship-Certificate.png" alt="Certificate" />
+              <span>Includes Official Certificate of Proficiency</span>
+            </div>
+          </div>
+          <div class="price-strip">
+            <div>
+              <div class="price-meta">Sign Up Fee &bull; 3-Month Duration</div>
+              <div class="price-val">$80</div>
+            </div>
+            <a href="internship-at-tsolhub.html" class="btn btn-primary">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-		<script type="module">
-			import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-			import { getFirestore, collection, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+  <!-- CONSULTANCY -->
+  <section id="consultancy">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">Advisory</span>
+          <h2 class="section-title">Consultancy &amp; Advisory</h2>
+          <p class="section-sub">Strategic advisory at the intersection of creativity and commerce.</p>
+        </div>
+        <a href="#contact" class="btn btn-outline">Inquire for Consultancy</a>
+      </div>
+      <div class="grid-3">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-film"></i></div>
+          <h4>Media &amp; Film</h4>
+          <p>Production, scripting, and cinematic execution.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-lightbulb-o"></i></div>
+          <h4>Entrepreneurship</h4>
+          <p>Building sustainable business models for creatives.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-users"></i></div>
+          <h4>Talent Management</h4>
+          <p>Scaling personal brands and creators.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-			const firebaseConfig = {
-				apiKey: "AIzaSyAcA7nenT5Owf9PRK_wyXhO_Lf-kJzR6PE",
-				authDomain: "realtumusiime.firebaseapp.com",
-				projectId: "realtumusiime",
-				storageBucket: "realtumusiime.firebasestorage.app",
-				messagingSenderId: "20793631740",
-				appId: "1:20793631740:web:817fa9864ca9e8bae50879"
-			};
+  <!-- GALLERY & VIDEOS -->
+  <section class="subtle" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">Highlights</span>
+          <h2 class="section-title">Gallery &amp; Videos</h2>
+        </div>
+        <a href="https://www.instagram.com/real_tumusiime/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">More on Instagram</a>
+      </div>
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="card"><img src="images/TumuSiimeEkkula.jpeg" alt="Ekkula Awards" class="card-img" style="height:230px;" /></div>
+        <div class="card"><img src="images/Tumu_Siime_Comedy.jpg" alt="Comedy" class="card-img" style="height:230px;" /></div>
+        <div class="card"><img src="images/TumuSiime_At_MTN_tree_Planting_Serere_Arua_Masaka_Kibaale.jpg" alt="MTN Tree Planting" class="card-img" style="height:230px;" /></div>
+      </div>
+      <div class="grid-3" id="video-grid">
+        <a href="https://www.youtube.com/watch?v=lmBDNadroew" target="_blank" rel="noopener noreferrer" class="card">
+          <img src="https://img.youtube.com/vi/lmBDNadroew/hqdefault.jpg" alt="Watch Video" class="card-img" />
+          <div class="card-body"><span class="card-link">Watch Video &rarr;</span></div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=ctnUpAnTi3w" target="_blank" rel="noopener noreferrer" class="card">
+          <img src="https://img.youtube.com/vi/ctnUpAnTi3w/hqdefault.jpg" alt="Watch Video" class="card-img" />
+          <div class="card-body"><span class="card-link">Watch Video &rarr;</span></div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=LBZUOD5QemY" target="_blank" rel="noopener noreferrer" class="card">
+          <img src="https://img.youtube.com/vi/LBZUOD5QemY/hqdefault.jpg" alt="Watch Video" class="card-img" />
+          <div class="card-body"><span class="card-link">Watch Video &rarr;</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-			const app = initializeApp(firebaseConfig);
-			const db = getFirestore(app);
-			const newsFeed = document.getElementById('newsFeed');
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-label">Connect</span>
+          <h2 class="section-title">Get In Touch</h2>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <form action="https://formspree.io/f/xjgeppyl" method="POST">
+          <div class="form-grid">
+            <input type="text" name="name" class="form-control" placeholder="Full Name" required />
+            <input type="email" name="email" class="form-control" placeholder="Email Address" required />
+          </div>
+          <textarea name="message" class="form-control" placeholder="How can we work together?" required></textarea>
+          <input type="hidden" name="_subject" value="New Website Inquiry - Tumu Siime" />
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+        <div class="contact-info-card">
+          <h3>Contact Details</h3>
+          <div class="contact-item"><i class="fa fa-map-marker"></i><span>Kampala, Uganda</span></div>
+          <div class="contact-item"><i class="fa fa-envelope-o"></i><a href="mailto:your-email@example.com">Contact via Email</a></div>
+          <ul class="social-row">
+            <li><a href="https://x.com/realTumusiime" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="fa fa-twitter"></i></a></li>
+            <li><a href="https://www.facebook.com/realTumusiime" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fa fa-facebook"></i></a></li>
+            <li><a href="https://www.instagram.com/real_tumusiime/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa fa-instagram"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/tumusiime-conan-4947ba84/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa fa-linkedin"></i></a></li>
+            <li><a href="https://www.tiktok.com/@realtumusiime" target="_blank" rel="noopener noreferrer" title="TikTok"><span class="icon-tiktok"></span></a></li>
+            <li><a href="https://www.youtube.com/@realTumusiime" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa fa-youtube-play"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-			const q = query(collection(db, "news"), orderBy("createdAt", "desc"), limit(3));
+  <footer>
+    <div class="container">&copy; 2026 Tumu Siime. All rights reserved.</div>
+  </footer>
 
-			onSnapshot(q, (snapshot) => {
-				newsFeed.innerHTML = "";
-				snapshot.forEach((doc) => {
-					const data = doc.data();
-					const docId = doc.id;
-					const thumbUrl = data.imageUrl || 'https://via.placeholder.com/400x250?text=No+Image';
-					
-					let displayDate = data.createdAt?.toDate ? 
-						data.createdAt.toDate().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : "Recent";
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
 
-					const tempDiv = document.createElement("div");
-					tempDiv.innerHTML = data.body || "";
-					const plainText = tempDiv.textContent || tempDiv.innerText || "";
-					const snippet = plainText.length > 150 ? plainText.substring(0, 150) + "..." : plainText;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
-					newsFeed.innerHTML += `
-						<article class="news-card">
-							<img src="${thumbUrl}" alt="News Image">
-							<div class="card-content">
-								<span class="timestamp">${displayDate}</span>
-								<h3>${data.Title || 'Untitled'}</h3>
-								<p class="snippet">${snippet}</p>
-								<a href="news-detail.html?id=${docId}" class="read-more-btn">Read Article</a>
-							</div>
-						</article>
-					`;
-				});
-			});
-		</script>
-	</body>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAcA7nenT5Owf9PRK_wyXhO_Lf-kJzR6PE",
+      authDomain: "realtumusiime.firebaseapp.com",
+      projectId: "realtumusiime",
+      storageBucket: "realtumusiime.firebasestorage.app",
+      messagingSenderId: "20793631740",
+      appId: "1:20793631740:web:817fa9864ca9e8bae50879"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const newsFeed = document.getElementById('newsFeed');
+
+    const q = query(collection(db, "news"), orderBy("createdAt", "desc"), limit(3));
+
+    onSnapshot(q, (snapshot) => {
+      newsFeed.innerHTML = "";
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        const thumbUrl = data.imageUrl || 'https://via.placeholder.com/600x360?text=No+Image';
+        const displayDate = data.createdAt?.toDate
+          ? data.createdAt.toDate().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+          : "Recent";
+
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = data.body || "";
+        const plainText = (tempDiv.textContent || tempDiv.innerText || "").trim();
+        const snippet = plainText.length > 140 ? plainText.substring(0, 140) + "..." : plainText;
+
+        newsFeed.innerHTML += `
+          <article class="card">
+            <img src="${thumbUrl}" alt="${data.Title || 'News'}" class="card-img" />
+            <div class="card-body">
+              <span class="meta-date">${displayDate}</span>
+              <h3>${data.Title || 'Untitled'}</h3>
+              <p>${snippet}</p>
+              <a href="news-detail.html?id=${doc.id}" class="card-link">Read Article &rarr;</a>
+            </div>
+          </article>
+        `;
+      });
+    });
+  </script>
+</body>
 </html>
