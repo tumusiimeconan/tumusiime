@@ -5,7 +5,19 @@ import { getFirestore } from "firebase-admin/firestore";
 
 const SITE_URL = "https://tumusiime.com";
 const DEFAULT_IMAGE = `${SITE_URL}/images/Tumu_Siime_OG.jpg`;
-const OUT_DIR = path.resolve("./journal");
+const PUBLISH_DIR = path.resolve("./public");
+const OUT_DIR = path.join(PUBLISH_DIR, "journal");
+
+const SKIP_ENTRIES = new Set([
+  "node_modules",
+  ".git",
+  ".vercel",
+  "public",
+  "build-articles.js",
+  "package.json",
+  "package-lock.json",
+  ".gitignore"
+]);
 
 const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
   ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
@@ -123,8 +135,19 @@ function renderArticleHtml({ title, body, imageUrl, dateIso, dateDisplay, descri
 </html>`;
 }
 
-async function build() {
+function copySiteFilesToPublishDir() {
+  fs.rmSync(PUBLISH_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  for (const entry of fs.readdirSync(".")) {
+    if (SKIP_ENTRIES.has(entry) || entry.endsWith(".json")) continue;
+    fs.cpSync(entry, path.join(PUBLISH_DIR, entry), { recursive: true });
+  }
+}
+
+async function build() {
+  copySiteFilesToPublishDir();
+
   const snapshot = await db.collection("news").orderBy("createdAt", "desc").get();
   const usedSlugs = new Set();
   const generated = [];
@@ -168,8 +191,8 @@ async function build() {
 ${urls.map((loc) => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `;
-  fs.writeFileSync("./sitemap.xml", sitemapXml, "utf8");
-  console.log(`Built ${generated.length} article pages + sitemap.xml`);
+  fs.writeFileSync(path.join(PUBLISH_DIR, "sitemap.xml"), sitemapXml, "utf8");
+  console.log(`Built ${generated.length} article pages + public/sitemap.xml`);
 }
 
 build().catch((err) => {
