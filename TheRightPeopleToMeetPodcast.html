@@ -3,226 +3,103 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Right People To Meet Podcast | Tumu Siime</title>
+  <title>The Right People To Meet — Tumu Siime</title>
   <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
-
-  <meta name="description" content="Real Voices, Real Value: The Right People To Meet (TRP) podcast hosted by Tumu Siime." />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="The Right People To Meet Podcast | Tumu Siime" />
-  <meta property="og:description" content="Honest, substantive conversations with leaders, founders, and mentors." />
-  <meta property="og:image" content="https://tumusiime.com/images/TheRightPeopleToMeetShabanSenyange.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --navy: #0f2957;
-      --navy-dark: #091a38;
-      --emerald: #059669;
-      --emerald-hover: #047857;
-      --bg: #f8fafc;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #f6f4ef;
+      --ink: #141413;
+      --muted: #5c5a54;
+      --line: #d9d5cb;
+      --accent: #7c2d12;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'DM Sans', -apple-system, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; }
-    a { color: var(--emerald); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 16px; }
+    a { color: inherit; text-decoration: none; }
 
-    .navbar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); text-decoration: none; }
-    .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-    .back-nav { font-size: 0.9rem; font-weight: 600; color: var(--navy); text-decoration: none; }
-    .back-nav:hover { color: var(--emerald); }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 960px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .wordmark { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+    .back { font-size: 0.88rem; color: var(--muted); }
+    .back:hover { color: var(--ink); }
 
-    .article-shell {
-      max-width: 820px;
-      margin: 40px auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: clamp(24px, 5vw, 52px);
-      box-shadow: 0 4px 24px rgba(15,41,87,0.05);
-    }
-    .press-tag {
-      display: inline-block;
-      background: #ecfdf5;
-      color: var(--emerald);
-      border: 1px solid #a7f3d0;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 14px;
-    }
-    .article-header h1 {
-      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .article-meta {
-      display: block;
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 24px;
-    }
-    .featured-image {
-      width: 100%;
-      border-radius: 10px;
-      margin-bottom: 28px;
-      display: block;
-      height: auto;
-    }
+    article { max-width: 720px; margin: 0 auto; padding: clamp(36px, 6vw, 68px) 24px 60px; }
+    .meta { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; display: block; margin-bottom: 14px; }
+    h1 { font-family: var(--serif); font-size: clamp(1.75rem, 3.8vw, 2.75rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .byline { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; display: block; }
+    .featured-img { width: 100%; height: auto; display: block; margin-bottom: 34px; }
 
-    .content { font-size: clamp(0.98rem, 1.1vw, 1.06rem); color: #334155; }
-    .content p { margin-bottom: 18px; }
-    .content h3 {
-      font-size: clamp(1.18rem, 1.8vw, 1.38rem);
-      font-weight: 700;
-      color: var(--navy);
-      margin: 30px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--emerald);
-      display: inline-block;
-    }
-    .content ul { margin: 0 0 22px 22px; }
-    .content li { margin-bottom: 10px; }
-
-    .quote-block {
-      margin: 26px 0;
-      padding: 18px 24px;
-      border-left: 4px solid var(--emerald);
-      background: #f0fdf4;
-      color: var(--navy);
+    p { margin-bottom: 20px; color: #2b2a27; }
+    h3 { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 500; margin: 34px 0 12px; }
+    ul { margin: 0 0 22px 20px; color: #2b2a27; }
+    li { margin-bottom: 8px; }
+    blockquote {
+      font-family: var(--serif);
       font-style: italic;
-      border-radius: 0 8px 8px 0;
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--ink);
+      border-left: 2px solid var(--accent);
+      padding: 4px 0 4px 22px;
+      margin: 28px 0;
     }
 
-    .cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 22px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none !important;
-      transition: background 0.2s ease;
-    }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { background: var(--navy-dark); }
-    .btn-outline { border: 1px solid var(--navy); color: var(--navy); background: transparent; }
-    .btn-outline:hover { background: var(--navy); color: #fff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 32px; }
+    .btn-ink { display: inline-block; background: var(--ink); color: var(--bg); padding: 12px 24px; font-size: 0.9rem; font-weight: 500; }
+    .btn-ink:hover { background: var(--accent); }
+    .link-plain { font-size: 0.9rem; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
 
-    .share-bar {
-      margin-top: 38px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .share-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-share {
-      display: inline-block;
-      padding: 9px 18px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #fff !important;
-      text-decoration: none !important;
-    }
-    .btn-wa { background: #16a34a; }
-    .btn-x { background: #0f172a; }
-    .btn-li { background: #0a66c2; }
-
-    footer { background: var(--navy-dark); color: rgba(255,255,255,0.72); padding: 24px 0; text-align: center; font-size: 0.88rem; margin-top: 48px; }
-
-    @media (max-width: 640px) {
-      .article-shell { margin: 16px 12px; }
-    }
+    footer { max-width: 720px; margin: 0 auto; padding: 24px 24px 48px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
-<body id="top">
-
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">
-        <img src="images/avatar.jpg" alt="Tumu Siime" />
-        <span>Tumu Siime</span>
-      </a>
-      <a href="index.html#projects" class="back-nav">&larr; Back to Home</a>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="wordmark">Tumu Siime</a>
+      <a href="index.html#work" class="back">&larr; Back home</a>
     </div>
   </header>
 
-  <article class="article-shell">
-    <header class="article-header">
-      <span class="press-tag">Podcast Spotlight</span>
-      <h1>Real Voices, Real Value: The Right People To Meet Podcast</h1>
-      <span class="article-meta">Published by tumusiime.com</span>
-    </header>
+  <article>
+    <span class="meta">Podcast Spotlight</span>
+    <h1>Real Voices, Real Value: The Right People To Meet Podcast</h1>
+    <span class="byline">Published by tumusiime.com</span>
 
-    <img src="images/TheRightPeopleToMeetShabanSenyange.jpg" alt="Tumu Siime and Shaban Senyange on set" class="featured-image" />
+    <img src="images/TheRightPeopleToMeetShabanSenyange.jpg" alt="Tumu Siime and Shaban Senyange on set" class="featured-img" />
 
-    <div class="content">
-      <p><strong>KAMPALA, UGANDA</strong> &ndash; In an era of digital noise and &ldquo;overnight success&rdquo; narratives, <strong>The Right People To Meet (TRP)</strong> podcast has emerged as a vital platform for substance. Hosted by Tumu Siime, the series is designed to provide young professionals with a blueprint for intentional decision-making and long-term success.</p>
+    <p><strong>Kampala, Uganda</strong> &mdash; In an era of digital noise and &ldquo;overnight success&rdquo; narratives, <strong>The Right People To Meet (TRP)</strong> podcast has emerged as a vital platform for substance. Hosted by Tumu Siime, the series is designed to provide young professionals with a blueprint for intentional decision-making and long-term success.</p>
 
-      <div class="quote-block">
-        &ldquo;We platform voices that should be idealized&mdash;substantive leaders and mentors&mdash;over the fleeting, fake validation of social media wannabes. This isn&rsquo;t about shortcuts; it&rsquo;s about the real work.&rdquo;
-        <br>&mdash; <strong>Tumu Siime</strong>, Host &amp; Executive Producer.
-      </div>
+    <blockquote>
+      &ldquo;We platform voices that should be idealized&mdash;substantive leaders and mentors&mdash;over the fleeting, fake validation of social media wannabes. This isn&rsquo;t about shortcuts; it&rsquo;s about the real work.&rdquo;
+      <br>&mdash; Tumu Siime, Host &amp; Executive Producer
+    </blockquote>
 
-      <h3>Featured Episode: Stop Wasting Your 20s</h3>
-      <p>The premiere episode features <strong>Shaban Senyange</strong>, Corporate Affairs Manager at Kiira Motors. A Master&rsquo;s degree holder at 24 and a recognized leader, Senyange joins Siime to deconstruct the myths of modern ambition.</p>
+    <h3>Featured Episode: Stop Wasting Your 20s</h3>
+    <p>The premiere episode features <strong>Shaban Senyange</strong>, Corporate Affairs Manager at Kiira Motors. A Master&rsquo;s degree holder at 24 and a recognized leader, Senyange joins Siime to deconstruct the myths of modern ambition.</p>
 
-      <h3>Core Discussion Pillars</h3>
-      <p>TRP focuses on the &ldquo;uncomfortable truths&rdquo; necessary for professional and personal growth:</p>
-      <ul>
-        <li><strong>The Discipline Advantage:</strong> Why your 20s are for certification and calculated experimentation, not just vibes.</li>
-        <li><strong>Authentic Mentorship:</strong> How to identify mentors with &ldquo;receipts&rdquo; rather than just high follower counts.</li>
-        <li><strong>The Black Tax &amp; Balance:</strong> Navigating the unique financial and social pressures faced by young African professionals.</li>
-      </ul>
+    <h3>Core Discussion Pillars</h3>
+    <p>TRP focuses on the uncomfortable truths necessary for professional and personal growth:</p>
+    <ul>
+      <li><strong>The Discipline Advantage:</strong> Why your 20s are for certification and calculated experimentation, not just vibes.</li>
+      <li><strong>Authentic Mentorship:</strong> How to identify mentors with receipts rather than just high follower counts.</li>
+      <li><strong>The Black Tax &amp; Balance:</strong> Navigating the unique financial and social pressures faced by young African professionals.</li>
+    </ul>
 
-      <h3>Mission &amp; Impact</h3>
-      <p>The Right People To Meet isn&rsquo;t just a show; it&rsquo;s a mentorship tool. By focusing on <strong>accountability</strong> and <strong>effective communication</strong>, the podcast aims to build a community of substantive individuals who value character over optics.</p>
+    <h3>Mission &amp; Impact</h3>
+    <p>The Right People To Meet isn&rsquo;t just a show; it&rsquo;s a mentorship tool. By focusing on <strong>accountability</strong> and <strong>effective communication</strong>, the podcast aims to build a community of substantive individuals who value character over optics.</p>
 
-      <div class="cta-row">
-        <a href="https://www.youtube.com/@realTumusiime" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Watch Full Episodes</a>
-        <a href="news.html" class="btn btn-outline">Browse Episode Summaries</a>
-      </div>
-    </div>
-
-    <div class="share-bar">
-      <span style="font-size: 0.9rem; font-weight: 600; color: var(--muted);">Share this spotlight</span>
-      <div class="share-buttons">
-        <a href="#" id="whatsapp-share" class="btn-share btn-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="#" id="x-share" class="btn-share btn-x" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <a href="#" id="linkedin-share" class="btn-share btn-li" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
+    <div class="actions">
+      <a href="https://www.youtube.com/@realTumusiime" target="_blank" rel="noopener noreferrer" class="btn-ink">Watch full episodes</a>
+      <a href="news.html" class="link-plain">Read episode summaries &rarr;</a>
     </div>
   </article>
 
-  <footer>&copy; 2026 Tumu Siime. All rights reserved.</footer>
-
-  <script>
-    const url = encodeURIComponent(window.location.href);
-    const text = encodeURIComponent("Real Voices, Real Value: The Right People To Meet Podcast — Tumu Siime");
-    document.getElementById("whatsapp-share").href = `https://api.whatsapp.com/send?text=${text}%20${url}`;
-    document.getElementById("x-share").href = `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
-    document.getElementById("linkedin-share").href = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-  </script>
+  <footer>&copy; 2026 Tumu Siime</footer>
 </body>
 </html>

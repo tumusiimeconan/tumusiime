@@ -3,106 +3,76 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>News &amp; Insights | Tumu Siime</title>
+  <title>Journal — Tumu Siime</title>
   <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0f2957;
-      --navy-dark: #091a38;
-      --emerald: #059669;
-      --bg: #f8fafc;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --max: 1180px;
+      --bg: #f6f4ef;
+      --ink: #141413;
+      --muted: #5c5a54;
+      --line: #d9d5cb;
+      --accent: #7c2d12;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'DM Sans', -apple-system, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
-    .navbar { background: #fff; border-bottom: 1px solid var(--border); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); }
-    .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-    .back-link { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
-    .back-link:hover { color: var(--emerald); }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .wordmark { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+    .back { font-size: 0.88rem; color: var(--muted); }
+    .back:hover { color: var(--ink); }
 
-    .page-header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
-      color: #fff;
-      padding: clamp(44px, 6vw, 72px) 0;
+    .intro { padding: clamp(40px, 6vw, 68px) 0 36px; border-bottom: 1px solid var(--line); }
+    .intro h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .intro p { color: var(--muted); max-width: 560px; font-size: 1rem; }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
     }
-    .page-header h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .page-header p { color: rgba(255,255,255,0.8); max-width: 600px; font-size: 1rem; }
+    .entry img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .date { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; margin-bottom: 6px; display: block; }
+    .entry h2 { font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-weight: 500; line-height: 1.25; margin-bottom: 8px; }
+    .entry:hover h2 { color: var(--accent); }
+    .entry p { font-size: 0.93rem; color: var(--muted); }
 
-    .archive-section { padding: clamp(40px, 5vw, 64px) 0; }
-    .archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    footer { padding: 36px 0; font-size: 0.82rem; color: var(--muted); }
+
+    @media (max-width: 680px) {
+      .entry { grid-template-columns: 1fr; gap: 14px; }
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(15,41,87,0.08); }
-    .card img { width: 100%; height: 210px; object-fit: cover; }
-    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-    .publish-date { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--emerald); margin-bottom: 8px; }
-    .card-body h2 { font-size: 1.12rem; font-weight: 700; color: var(--navy); line-height: 1.38; margin-bottom: 10px; }
-    .card-body p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .read-link { margin-top: auto; font-size: 0.88rem; font-weight: 700; color: var(--emerald); }
-
-    footer { background: var(--navy-dark); color: rgba(255,255,255,0.72); padding: 24px 0; text-align: center; font-size: 0.88rem; }
-
-    @media (max-width: 960px) { .archive-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .archive-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="images/avatar.jpg" alt="Tumu Siime" />
-        <span>Tumu Siime</span>
-      </a>
-      <a href="index.html" class="back-link">&larr; Back to Home</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="wordmark">Tumu Siime</a>
+      <a href="index.html" class="back">&larr; Home</a>
     </div>
   </header>
 
-  <section class="page-header">
-    <div class="container">
-      <h1>News &amp; Insights</h1>
-      <p>Episodes, commentary, and updates from Tumu Siime and TsolHub International.</p>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Journal &amp; Episodes</h1>
+      <p>Long-form episode notes, updates, and essays from Tumu Siime and TsolHub International.</p>
     </div>
-  </section>
-
-  <main class="archive-section">
-    <div class="container">
-      <div class="archive-grid" id="fullArchive">
-        <p style="color: var(--muted);">Loading stories...</p>
-      </div>
+    <div id="fullArchive">
+      <p style="padding: 28px 0; color: var(--muted);">Loading stories...</p>
     </div>
   </main>
 
-  <footer>
-    <div class="container">&copy; 2026 Tumu Siime. All rights reserved.</div>
-  </footer>
+  <footer class="wrap">&copy; 2026 Tumu Siime</footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
@@ -121,13 +91,11 @@
     const db = getFirestore(app);
     const archive = document.getElementById('fullArchive');
 
-    const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
-
-    onSnapshot(q, (snapshot) => {
+    onSnapshot(query(collection(db, "news"), orderBy("createdAt", "desc")), (snapshot) => {
       archive.innerHTML = "";
       snapshot.forEach((doc) => {
         const data = doc.data();
-        const thumbUrl = data.imageUrl || 'https://via.placeholder.com/600x360?text=No+Image';
+        const thumbUrl = data.imageUrl || 'https://via.placeholder.com/480x300?text=Tumu+Siime';
         const displayDate = data.createdAt?.toDate
           ? data.createdAt.toDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
           : "Recently Published";
@@ -135,18 +103,17 @@
         const tempDiv = document.createElement("div");
         tempDiv.innerHTML = data.body || "";
         const plainText = (tempDiv.textContent || tempDiv.innerText || "").trim();
-        const snippet = plainText.length > 160 ? plainText.substring(0, 160) + "..." : plainText;
+        const snippet = plainText.length > 180 ? plainText.substring(0, 180) + "..." : plainText;
 
         archive.innerHTML += `
-          <article class="card">
+          <a href="news-detail.html?id=${doc.id}" class="entry">
             <img src="${thumbUrl}" alt="${data.Title || 'Article'}" />
-            <div class="card-body">
-              <span class="publish-date">${displayDate}</span>
+            <div>
+              <span class="date">${displayDate}</span>
               <h2>${data.Title || 'Untitled'}</h2>
               <p>${snippet}</p>
-              <a href="news-detail.html?id=${doc.id}" class="read-link">Read Full Story &rarr;</a>
             </div>
-          </article>
+          </a>
         `;
       });
     });
