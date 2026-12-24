@@ -27,7 +27,6 @@
       --muted: #5c5a54;
       --line: #d9d5cb;
       --accent: #7c2d12;
-      --accent-soft: #9a3412;
       --max: 1120px;
       --serif: 'Newsreader', Georgia, serif;
       --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -96,9 +95,26 @@
       cursor: pointer;
     }
 
+    /* COVER IMAGE BELOW MENU */
+    .cover-band {
+      border-bottom: 1px solid var(--line);
+      background: #eae6dc;
+    }
+    .cover-media {
+      width: 100%;
+      max-height: 520px;
+      overflow: hidden;
+    }
+    .cover-media img {
+      width: 100%;
+      height: clamp(240px, 44vw, 520px);
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
     /* HERO */
     .hero {
-      padding: clamp(48px, 7vw, 88px) 0 clamp(44px, 6vw, 72px);
+      padding: clamp(48px, 7vw, 84px) 0 clamp(44px, 6vw, 72px);
       border-bottom: 1px solid var(--line);
     }
     .hero-grid {
@@ -151,9 +167,6 @@
     }
     .link-plain:hover { border-color: var(--ink); }
 
-    .portrait-frame {
-      position: relative;
-    }
     .portrait-frame img {
       width: 100%;
       aspect-ratio: 4 / 5;
@@ -195,35 +208,27 @@
     }
     .band-link:hover { border-bottom-color: var(--accent); }
 
-    /* SELECTED WORK / PROJECTS */
-    .work-grid {
+    /* NEWS / WRITING ROWS */
+    .news-rows { border-top: 1px solid var(--line); }
+    .news-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: 160px 1fr 120px;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      transition: background 0.15s;
     }
-    .work-item img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
+    .news-row img {
+      width: 160px;
+      height: 100px;
       object-fit: cover;
-      margin-bottom: 14px;
-      transition: opacity 0.2s;
     }
-    .work-item:hover img { opacity: 0.9; }
-    .work-meta {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .work-item h3 {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      font-weight: 500;
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-    .work-item p { font-size: 0.93rem; color: var(--muted); }
+    .news-row-date { font-size: 0.76rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 4px; display: block; }
+    .news-row h3 { font-family: var(--serif); font-size: 1.28rem; font-weight: 500; line-height: 1.28; margin-bottom: 4px; }
+    .news-row p { font-size: 0.9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .news-row-action { text-align: right; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+    .news-row:hover h3 { color: var(--accent); }
 
     /* TSOLHUB & INTERNSHIP */
     .tsol-grid {
@@ -301,28 +306,6 @@
     .index-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
     .index-desc { font-size: 0.94rem; color: var(--muted); }
 
-    /* NEWS / WRITING ROWS */
-    .news-rows { border-top: 1px solid var(--line); }
-    .news-row {
-      display: grid;
-      grid-template-columns: 160px 1fr 120px;
-      gap: 24px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
-      transition: background 0.15s;
-    }
-    .news-row img {
-      width: 160px;
-      height: 100px;
-      object-fit: cover;
-    }
-    .news-row-date { font-size: 0.76rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 4px; display: block; }
-    .news-row h3 { font-family: var(--serif); font-size: 1.28rem; font-weight: 500; line-height: 1.28; margin-bottom: 4px; }
-    .news-row p { font-size: 0.9rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .news-row-action { text-align: right; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
-    .news-row:hover h3 { color: var(--accent); }
-
     /* MEDIA STRIP */
     .media-grid {
       display: grid;
@@ -335,6 +318,36 @@
       object-fit: cover;
     }
     .vid-label { font-size: 0.84rem; color: var(--muted); margin-top: 8px; display: block; }
+
+    /* SELECTED WORK / PROJECTS */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .work-item img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      margin-bottom: 14px;
+      transition: opacity 0.2s;
+    }
+    .work-item:hover img { opacity: 0.9; }
+    .work-meta {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .work-item h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .work-item p { font-size: 0.93rem; color: var(--muted); }
 
     /* CONTACT */
     .contact-split {
@@ -429,15 +442,23 @@
       <a href="index.html" class="wordmark">Tumu Siime</a>
       <button class="menu-btn" id="menuBtn" aria-label="Menu"><i class="fa fa-bars"></i></button>
       <ul class="nav-list" id="navList">
-        <li><a href="#work">Work</a></li>
+        <li><a href="#news">Journal</a></li>
         <li><a href="#tsolhub">TsolHub</a></li>
         <li><a href="#advisory">Advisory</a></li>
-        <li><a href="news.html">Journal</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#contact" class="nav-contact">Contact</a></li>
       </ul>
     </div>
   </header>
 
+  <!-- COVER IMAGE SLOT (swap src with your preferred wide cover photo) -->
+  <div class="cover-band" aria-label="Cover banner">
+    <div class="cover-media">
+      <img src="images/Tumu_Siime_OG.jpg" alt="Tumu Siime cover image" />
+    </div>
+  </div>
+
+  <!-- 1. HERO INTRO -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -459,31 +480,20 @@
     </div>
   </section>
 
-  <!-- FEATURED WORK -->
-  <section class="band" id="work">
+  <!-- 2. LATEST JOURNAL & EPISODES (immediately after hero) -->
+  <section class="band" id="news">
     <div class="wrap">
       <div class="band-head">
-        <h2 class="band-title">Selected Work &amp; Shows</h2>
-        <a href="https://www.youtube.com/channel/UCnIYhl16aiXEcdIz-tqTr5Q" target="_blank" rel="noopener noreferrer" class="band-link">YouTube Channel &rarr;</a>
+        <h2 class="band-title">Latest Journal &amp; Episodes</h2>
+        <a href="news.html" class="band-link">All entries &rarr;</a>
       </div>
-      <div class="work-grid">
-        <a href="TheRightPeopleToMeetPodcast.html" class="work-item">
-          <img src="images/thumbs/01.jpg" alt="The Right People To Meet Podcast" />
-          <div class="work-meta">Podcast &middot; Mentorship</div>
-          <h3>The Right People To Meet</h3>
-          <p>Substantive, unfiltered conversations with founders, executives, and builders shaping careers in East Africa.</p>
-        </a>
-        <a href="fifth-official-football-quiz-tournament.html" class="work-item">
-          <img src="https://i.postimg.cc/XqQKbSC4/Tumu_Siime_Host_of_The_Fifth_Official_Football_Quiz.png" alt="Fifth Official Football Quiz" />
-          <div class="work-meta">Live Format &middot; Sports</div>
-          <h3>Fifth Official Football Quiz</h3>
-          <p>Competitive football trivia format hosted live with analysts, prizes, and a growing community audience.</p>
-        </a>
+      <div class="news-rows" id="newsFeed">
+        <p style="padding: 20px 0; color: var(--muted);">Loading entries...</p>
       </div>
     </div>
   </section>
 
-  <!-- TSOLHUB -->
+  <!-- 3. TSOLHUB -->
   <section class="band" id="tsolhub">
     <div class="wrap">
       <div class="band-head">
@@ -526,7 +536,7 @@
     </div>
   </section>
 
-  <!-- ADVISORY -->
+  <!-- 4. ADVISORY -->
   <section class="band" id="advisory">
     <div class="wrap">
       <div class="band-head">
@@ -553,20 +563,7 @@
     </div>
   </section>
 
-  <!-- LATEST JOURNAL -->
-  <section class="band" id="news">
-    <div class="wrap">
-      <div class="band-head">
-        <h2 class="band-title">Latest Journal &amp; Episodes</h2>
-        <a href="news.html" class="band-link">All entries &rarr;</a>
-      </div>
-      <div class="news-rows" id="newsFeed">
-        <p style="padding: 20px 0; color: var(--muted);">Loading entries...</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- STILLS & VIDEOS -->
+  <!-- 5. STILLS & VIDEOS -->
   <section class="band" id="gallery">
     <div class="wrap">
       <div class="band-head">
@@ -590,6 +587,30 @@
         <a href="https://www.youtube.com/watch?v=LBZUOD5QemY" target="_blank" rel="noopener noreferrer">
           <img src="https://img.youtube.com/vi/LBZUOD5QemY/hqdefault.jpg" alt="Watch Video" />
           <span class="vid-label">Watch video &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SELECTED WORK & SHOWS (just above contact & footer) -->
+  <section class="band" id="work">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 class="band-title">Selected Work &amp; Shows</h2>
+        <a href="https://www.youtube.com/channel/UCnIYhl16aiXEcdIz-tqTr5Q" target="_blank" rel="noopener noreferrer" class="band-link">YouTube Channel &rarr;</a>
+      </div>
+      <div class="work-grid">
+        <a href="TheRightPeopleToMeetPodcast.html" class="work-item">
+          <img src="images/thumbs/01.jpg" alt="The Right People To Meet Podcast" />
+          <div class="work-meta">Podcast &middot; Mentorship</div>
+          <h3>The Right People To Meet</h3>
+          <p>Substantive, unfiltered conversations with founders, executives, and builders shaping careers in East Africa.</p>
+        </a>
+        <a href="fifth-official-football-quiz-tournament.html" class="work-item">
+          <img src="https://i.postimg.cc/XqQKbSC4/Tumu_Siime_Host_of_The_Fifth_Official_Football_Quiz.png" alt="Fifth Official Football Quiz" />
+          <div class="work-meta">Live Format &middot; Sports</div>
+          <h3>Fifth Official Football Quiz</h3>
+          <p>Competitive football trivia format hosted live with analysts, prizes, and a growing community audience.</p>
         </a>
       </div>
     </div>
