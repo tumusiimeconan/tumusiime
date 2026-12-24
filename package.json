@@ -1,0 +1,11 @@
+{
+  "name": "tumusiime-static-journal",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build-articles.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  }
+}

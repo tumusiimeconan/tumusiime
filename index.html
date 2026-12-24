@@ -692,8 +692,16 @@
         const plainText = (tempDiv.textContent || tempDiv.innerText || "").trim();
         const snippet = plainText.length > 135 ? plainText.substring(0, 135) + "..." : plainText;
 
+        const slug = data.slug || (data.Title || doc.id)
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-")
+          .replace(/-+/g, "-")
+          .slice(0, 75) || doc.id;
+
         newsFeed.innerHTML += `
-          <a href="news-detail.html?id=${doc.id}" class="news-row">
+          <a href="journal/${slug}.html" class="news-row">
             <img src="${thumbUrl}" alt="${data.Title || 'Article'}" />
             <div>
               <span class="news-row-date">${displayDate}</span>

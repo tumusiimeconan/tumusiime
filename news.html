@@ -105,8 +105,16 @@
         const plainText = (tempDiv.textContent || tempDiv.innerText || "").trim();
         const snippet = plainText.length > 180 ? plainText.substring(0, 180) + "..." : plainText;
 
+        const slug = data.slug || (data.Title || doc.id)
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-")
+          .replace(/-+/g, "-")
+          .slice(0, 75) || doc.id;
+
         archive.innerHTML += `
-          <a href="news-detail.html?id=${doc.id}" class="entry">
+          <a href="journal/${slug}.html" class="entry">
             <img src="${thumbUrl}" alt="${data.Title || 'Article'}" />
             <div>
               <span class="date">${displayDate}</span>
